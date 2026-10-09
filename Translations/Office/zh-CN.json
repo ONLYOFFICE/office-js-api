@@ -12681,5 +12681,13 @@
     "Returns the heading displayed for the Values field in the pivot table.": "返回数据透视表中值字段显示的标题。",
     "Sets the heading displayed for the Values field in the pivot table.": "设置数据透视表中值字段显示的标题。",
     "The heading for the Values field. An empty string restores the default heading.": "值字段的标题。传入空字符串可恢复默认标题。",
+    "Removes the character before the cursor or the selected content, as the Backspace key does.": "删除光标前的字符或所选内容，与 Backspace 键的作用相同。",
+    "Removes the character after the cursor or the selected content, as the Delete key does.": "删除光标后的字符或所选内容，与 Delete 键的作用相同。",
+    "Number of removals.": "删除次数。",
+    "Specifies whether to remove by words instead of by character.": "指定是按单词删除还是按字符删除。",
+    "Remove the last word of a paragraph in a document.": "删除文档中段落的最后一个单词。",
+    "Remove the first word of a paragraph in a document.": "删除文档中段落的第一个单词。",
+    "Remove characters before the text cursor within a shape text range.": "删除形状文本范围内文本光标前的字符。",
+    "Remove characters after the text cursor within a shape text range.": "删除形状文本范围内文本光标后的字符。",
     "": ""
 }
