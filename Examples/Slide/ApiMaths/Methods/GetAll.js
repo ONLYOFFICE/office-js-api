@@ -18,7 +18,7 @@ shape.GetDocContent().Push(paragraph);
 paragraph.Select();
 presentation.GetMaths().Add("c+d");
 
-let allMath = presentation.GetMaths().GetAllMath();
+let allMath = presentation.GetMaths().GetAll();
 let texts = allMath.map(function(math){
 	return math.GetText();
 });

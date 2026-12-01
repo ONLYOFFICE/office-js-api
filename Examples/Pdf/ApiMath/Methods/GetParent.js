@@ -2,7 +2,7 @@
 
 // The parent is the paragraph that directly contains the math equation, or null if the equation has no parent.
 
-// Insert a math equation into a paragraph, make its parent paragraph bold, then remove the equation and show its parent becomes null.
+// Insert a math equation into a paragraph, make its parent paragraph bold, then delete the equation and show its parent becomes null.
 
 let doc = Api.GetDocument();
 let page = doc.GetPage(0);
@@ -18,9 +18,9 @@ paragraph.AddElement(math);
 let parent = math.GetParent();
 parent.SetBold(true);
 
-math.Remove();
-let parentAfterRemove = math.GetParent();
+math.Delete();
+let parentAfterDelete = math.GetParent();
 
 let report = Api.CreateParagraph();
-report.AddText("Parent found: " + (parent !== null) + ", parent after remove: " + parentAfterRemove);
+report.AddText("Parent found: " + (parent !== null) + ", parent after delete: " + parentAfterDelete);
 docContent.Push(report);

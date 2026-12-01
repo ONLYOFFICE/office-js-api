@@ -15,7 +15,7 @@ doc.Push(paragraph);
 paragraph.Select();
 doc.GetMaths().Add("c+d");
 
-let allMath = doc.GetMaths().GetAllMath();
+let allMath = doc.GetMaths().GetAll();
 let texts = allMath.map(function(math){
 	return math.GetText();
 });

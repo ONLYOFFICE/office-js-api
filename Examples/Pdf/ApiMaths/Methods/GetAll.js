@@ -19,7 +19,7 @@ page.AddObject(shape2);
 shape2.GetContent().GetElement(0).Select();
 doc.GetMaths().Add("c+d", "unicode");
 
-let allMath = doc.GetMaths().GetAllMath();
+let allMath = doc.GetMaths().GetAll();
 let texts = allMath.map(function(math){
 	return math.GetText();
 });

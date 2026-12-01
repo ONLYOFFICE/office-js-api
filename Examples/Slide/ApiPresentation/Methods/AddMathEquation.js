@@ -6,10 +6,17 @@
 
 const presentation = Api.GetPresentation();
 
-presentation.AddMathEquation("e^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\cdots = \\sum_{n\\geq 0} \\frac{x^n}{n!}", "latex");
+let math = presentation.AddMathEquation("e^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\cdots = \\sum_{n\\geq 0} \\frac{x^n}{n!}", "latex");
+let content = math.GetParentShape().GetDocContent();
 
+let paragraph = Api.CreateParagraph();
+content.Push(paragraph);
+paragraph.Select();
 presentation.AddMathEquation("e^(iπ) + 1 = 0", "unicode");
 
+paragraph = Api.CreateParagraph();
+content.Push(paragraph);
+paragraph.Select();
 let xml = `<math>
 		<mrow>
 			<msup>

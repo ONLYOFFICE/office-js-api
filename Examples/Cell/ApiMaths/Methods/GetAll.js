@@ -15,5 +15,5 @@ let shape2 = worksheet.AddShape("rect", 50 * 36000, 30 * 36000, null, null, 4, 0
 shape2.GetTextRange().Select();
 maths.Add("b^2", "unicode");
 
-let allMath = maths.GetAllMath();
+let allMath = maths.GetAll();
 worksheet.GetRange("A10").SetValue("Total equations found = " + allMath.length);
