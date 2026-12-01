@@ -1,15 +1,21 @@
-// Find a drawing by its internal ID in a spreadsheet.
+// Look up a shape by its internal ID and add text to it in a spreadsheet.
 
-// Useful for returning to a drawing whose internal ID was saved earlier.
+// Pass the ID returned by GetInternalId to get the same drawing object back in a spreadsheet.
 
-// Add a shape, find it again by its internal ID, recolor it and write its name and sheet to a cell.
+// Find a shape by an internal ID that stays valid only while the spreadsheet is open.
 
 const worksheet = Api.GetActiveSheet();
-const fill = Api.CreateSolidFill(Api.HexColor('#5B9BD5'));
+const fill = Api.CreateSolidFill(Api.RGB(89, 130, 190));
 const stroke = Api.CreateStroke(0, Api.CreateNoFill());
-const shape = worksheet.AddShape('rect', Api.MillimetersToEmus(60), Api.MillimetersToEmus(30), fill, stroke, 1, 0, 2, 0);
-const internalId = shape.GetInternalId();
+const shape = worksheet.AddShape(
+	'roundRect',
+	Api.MillimetersToEmus(70), Api.MillimetersToEmus(20),
+	fill, stroke,
+	0, 0, 2, 0
+);
 
-const drawing = Api.GetByInternalId(internalId);
-drawing.SetFill(Api.CreateSolidFill(Api.HexColor('#ED7D31')));
-worksheet.GetRange('A1').SetValue('Found ' + drawing.GetName() + ' on the sheet ' + drawing.GetParentSheet().GetName());
+const internalId = shape.GetInternalId();
+const found = Api.GetByInternalId(internalId);
+
+found.GetContent().GetElement(0).AddText('This shape was found by its internal ID.');
+worksheet.GetRange('A1').SetValue('Found object class type: ' + found.GetClassType());
