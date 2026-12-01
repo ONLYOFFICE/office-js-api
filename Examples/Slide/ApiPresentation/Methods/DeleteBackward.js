@@ -1,8 +1,8 @@
-// Remove characters after the text cursor in a shape on a slide.
+// Delete characters before the text cursor in a shape on a slide.
 
-// Text removal methods edit text in interactive or plugin mode, as the Delete key does.
+// Text deletion methods edit text in interactive or plugin mode, as the Backspace key does.
 
-// Select the paragraph, move the cursor to its start, then remove the first word.
+// Select the paragraph, move the cursor to its end, then delete the last word.
 
 const presentation = Api.GetPresentation();
 const slide = presentation.GetSlideByIndex(0);
@@ -15,5 +15,5 @@ paragraph.AddText("Hello World");
 slide.AddObject(shape);
 
 paragraph.Select();
-presentation.MoveCursorLeft(1);
-presentation.RemoveForward(6);
+presentation.MoveCursorRight(1);
+presentation.DeleteBackward(6);
