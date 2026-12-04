@@ -12995,5 +12995,14 @@
     "Get the type of the conditional formatting region in a PDF.": "在 PDF 中获取条件格式区域的类型。",
     "Modify the wholeTable conditional style of a named table style and apply it to a table in a PDF.": "在 PDF 中修改命名表格样式的 wholeTable 条件样式并将其应用于表格。",
     "Defines how the tab will be specified in the resulting string. Any string can be used. The default symbol is \"\\t\".": "定义在结果字符串中如何指定制表符。可以使用任何字符串。默认符号为 “\\t”。",
+    "Get the borders of a cell range in a spreadsheet.": "获取电子表格中单元格区域的边框。",
+    "Get the class type of a borders collection in a spreadsheet.": "获取电子表格中边框集合的类类型。",
+    "Get one border of a cell range by its position in a spreadsheet.": "按位置获取电子表格中单元格区域的某一条边框。",
+    "Get the cell range that a borders collection belongs to in a spreadsheet.": "获取电子表格中边框集合所属的单元格区域。",
+    "Get the class type of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的类类型。",
+    "Get the position of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的位置。",
+    "Get the line style of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的线型。",
+    "Get the color of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的颜色。",
+    "Get the cell range that a border belongs to in a spreadsheet.": "获取电子表格中边框所属的单元格区域。",
     "": ""
 }
