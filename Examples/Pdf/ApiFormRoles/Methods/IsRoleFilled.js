@@ -1,6 +1,6 @@
 // Check if a role is filled in a PDF.
 
-// How do I find out which roles have already submitted their part of the form in a PDF?
+// Find out which roles have already submitted their part of the form in a PDF.
 
 // Fill in and mark one of two roles as filled and show the state of both roles in a PDF.
 

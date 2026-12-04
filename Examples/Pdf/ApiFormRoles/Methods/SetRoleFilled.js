@@ -1,6 +1,6 @@
 // Mark a role as filled after its fields are filled in a PDF.
 
-// How do I save the name, ID and email of the user who filled in a role in a PDF?
+// Save the name, ID and email of the user who filled in the role in a PDF.
 
 // Fill in the customer field, mark the Customer role as filled and show the result in a PDF.
 
@@ -15,9 +15,9 @@ textField.SetRole("Customer");
 textField.SetValue("John Smith");
 
 roles.SetRoleFilled("Customer", true, {
-    "name": "John Smith",
-    "id": "uid-1",
-    "email": "john.smith@example.com"
+    name: "John Smith",
+    id: "uid-1",
+    email: "john.smith@example.com"
 });
 
 let resultField = Api.CreateTextField([10, 40, 300, 62]);

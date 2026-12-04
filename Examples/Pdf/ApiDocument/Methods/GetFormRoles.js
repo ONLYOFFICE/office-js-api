@@ -1,6 +1,6 @@
 // Retrieve the collection of form roles in a PDF.
 
-// How do I manage the roles that fill form fields in a PDF?
+// Use the collection to manage the roles that fill form fields in a PDF.
 
 // Add roles to the collection and list their names in a PDF.
 

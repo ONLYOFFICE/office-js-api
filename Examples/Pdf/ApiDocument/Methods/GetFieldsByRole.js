@@ -1,6 +1,6 @@
 // Retrieve all fields assigned to a specific role in a PDF.
 
-// How do I filter form fields by their assigned role in a PDF?
+// Filter form fields by their assigned role in a PDF.
 
 // Separate employee and manager fields by querying each role independently in a PDF.
 

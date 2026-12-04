@@ -4,5 +4,5 @@
 
 // Mark the Customer role as filled by the specified user.
 
-let user = {"name": "John Smith", "id": "uid-1", "email": "john.smith@example.com"};
+let user = {name: "John Smith", id: "uid-1", email: "john.smith@example.com"};
 formRoles.SetRoleFilled("Customer", true, user);

@@ -9,9 +9,9 @@ let roles = doc.GetFormRoles();
 if (!roles.IsFinal()) {
     roles.Add("Customer");
     let textForm = Api.CreateTextForm({
-        "key": "Name",
-        "role": "Customer",
-        "placeholder": "Enter your name"
+        key: "Name",
+        role: "Customer",
+        placeholder: "Enter your name"
     });
     let paragraph = doc.GetElement(0);
     paragraph.AddElement(textForm);

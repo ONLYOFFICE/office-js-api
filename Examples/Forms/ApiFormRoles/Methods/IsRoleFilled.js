@@ -9,14 +9,14 @@ let roles = doc.GetFormRoles();
 roles.Add("Customer");
 roles.Add("Seller");
 let customerForm = Api.CreateTextForm({
-	"key": "CustomerName",
-	"role": "Customer",
-	"placeholder": "Customer name"
+	key: "CustomerName",
+	role: "Customer",
+	placeholder: "Customer name"
 });
 let sellerForm = Api.CreateTextForm({
-	"key": "SellerName",
-	"role": "Seller",
-	"placeholder": "Seller name"
+	key: "SellerName",
+	role: "Seller",
+	placeholder: "Seller name"
 });
 let paragraph = doc.GetElement(0);
 paragraph.AddElement(customerForm);
