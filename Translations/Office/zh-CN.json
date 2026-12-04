@@ -12689,5 +12689,14 @@
     "Remove the first word of a paragraph in a document.": "删除文档中段落的第一个单词。",
     "Remove characters before the text cursor in a shape on a slide.": "删除幻灯片上形状中文本光标前的字符。",
     "Remove characters after the text cursor in a shape on a slide.": "删除幻灯片上形状中文本光标后的字符。",
+    "Get the borders of a cell range in a spreadsheet.": "获取电子表格中单元格区域的边框。",
+    "Get the class type of a borders collection in a spreadsheet.": "获取电子表格中边框集合的类类型。",
+    "Get one border of a cell range by its position in a spreadsheet.": "按位置获取电子表格中单元格区域的某一条边框。",
+    "Get the cell range that a borders collection belongs to in a spreadsheet.": "获取电子表格中边框集合所属的单元格区域。",
+    "Get the class type of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的类类型。",
+    "Get the position of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的位置。",
+    "Get the line style of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的线型。",
+    "Get the color of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的颜色。",
+    "Get the cell range that a border belongs to in a spreadsheet.": "获取电子表格中边框所属的单元格区域。",
     "": ""
 }
