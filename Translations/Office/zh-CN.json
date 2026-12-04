@@ -1250,7 +1250,7 @@
     "Whether to show or hide the source table column names used for the data which the chart will be build from.": "是否显示或隐藏用于构建图表数据的源表列名。",
     "Whether to show or hide the source table row names used for the data which the chart will be build from.": "是否显示或隐藏用于构建图表数据的源表行名。",
     "Whether to show or hide the chart data values.": "是否显示或隐藏图表数据值。",
-    "Whether to show or hide the percent for the data values (works with stacked chart types).": "是否显示或隐藏数据值的百分比（适用于堆叠图表类型）。",
+    "Whether to show or hide the percent for the data values (works with pie and doughnut charts only).": "是否显示或隐藏数据值的百分比（仅适用于饼图和圆环图）。",
     "The series index from the array of the data used to build the chart from.": "用于构建图表的数据数组中的系列索引。",
     "The point index from this series.": "此系列中的数据点索引。",
     "The type for the position of chart vertical tick labels.": "图表纵轴刻度标签位置的类型。",
