@@ -12832,5 +12832,14 @@
     "Check whether the text of a shape fits the shape in a presentation.": "检查演示文稿中形状的文本是否适合该形状。",
     "Find the drawings of a slide which do not fit in a presentation.": "在演示文稿中查找幻灯片上不适合的绘图。",
     "Sets the name of the current drawing.\n\nOLE objects do not support a custom name, so for them this method always returns false.": "设置当前绘图对象的名称。\n\nOLE 对象不支持自定义名称，因此对于 OLE 对象，此方法始终返回 false。",
+    "Get the borders of a cell range in a spreadsheet.": "获取电子表格中单元格区域的边框。",
+    "Get the class type of a borders collection in a spreadsheet.": "获取电子表格中边框集合的类类型。",
+    "Get one border of a cell range by its position in a spreadsheet.": "按位置获取电子表格中单元格区域的某一条边框。",
+    "Get the cell range that a borders collection belongs to in a spreadsheet.": "获取电子表格中边框集合所属的单元格区域。",
+    "Get the class type of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的类类型。",
+    "Get the position of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的位置。",
+    "Get the line style of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的线型。",
+    "Get the color of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的颜色。",
+    "Get the cell range that a border belongs to in a spreadsheet.": "获取电子表格中边框所属的单元格区域。",
     "": ""
 }
