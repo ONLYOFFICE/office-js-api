@@ -7,7 +7,7 @@
 let worksheet = Api.GetActiveSheet();
 let parentRange = worksheet.GetRange("B2:F6");
 parentRange.SetValue("Parent Range");
-parentRange.SetBorders("xlEdgeTop", "xlThick", Api.RGB(255, 111, 61));
+parentRange.SetBorders("Top", "Thick", Api.RGB(255, 111, 61));
 
 let subRange1 = parentRange.GetRange("A1:B2");
 subRange1.SetValue("Sub 1");
@@ -17,7 +17,6 @@ let subRange2 = parentRange.GetRange("C3:D4");
 subRange2.SetValue("Sub 2");
 subRange2.SetFillColor(Api.RGB(173, 216, 230));
 
-// Test two-parameter syntax: define range by specifying two corners
 let subRange3 = parentRange.GetRange("B1", "D2");
 subRange3.SetValue("Sub 3");
 subRange3.SetFillColor(Api.RGB(255, 255, 0));
