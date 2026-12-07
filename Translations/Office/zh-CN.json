@@ -12680,5 +12680,14 @@
     "Get the user ID of the author of a comment reply in a presentation.": "获取演示文稿中批注回复作者的用户 ID。",
     "Returns all comments from the current slide.": "返回当前幻灯片中的所有批注。",
     "Get the comments of a single slide in a presentation.": "获取演示文稿中单张幻灯片的批注。",
+    "Returns the formulas of the name, values, categories and x values of each series of the current chart.": "返回当前图表每个系列的名称、值、类别和 X 值的公式。",
+    "The formulas of a chart series.": "图表系列的公式。",
+    "The series index which is passed to the SetSeriaValues, SetSeriaXValues, SetSeriaName and RemoveSeria methods.": "传递给 SetSeriaValues、SetSeriaXValues、SetSeriaName 和 RemoveSeria 方法的系列索引。",
+    "The series name: a reference to a cell, for example \"=Sheet1!$A$2\", or a text in quotes after the equal sign. An empty string if the series has no name.": "系列名称：对单元格的引用，例如 \"=Sheet1!$A$2\"，或等号后带引号的文本。如果系列没有名称，则为空字符串。",
+    "The series values: a range, for example \"=Sheet1!$B$2:$D$2\", or a list of numbers in braces. For scatter and bubble charts, the y values.": "系列值：区域，例如 \"=Sheet1!$B$2:$D$2\"，或大括号中的数字列表。对于散点图和气泡图，为 Y 值。",
+    "The range with the category names, for example \"=Sheet1!$B$1:$D$1\". An empty string for scatter and bubble charts and for series without categories.": "包含类别名称的区域，例如 \"=Sheet1!$B$1:$D$1\"。对于散点图和气泡图以及没有类别的系列，为空字符串。",
+    "The range with the x values of a scatter or bubble chart. An empty string for other charts.": "散点图或气泡图的 X 值区域。对于其他图表，为空字符串。",
+    "Get the formulas of the chart series in a spreadsheet.": "获取电子表格中图表系列的公式。",
+    "Extend the series of a chart to a new column of data in a spreadsheet.": "在电子表格中将图表系列扩展到新的数据列。",
     "": ""
 }
