@@ -12678,5 +12678,7 @@
     "Fetch a specific comment by its unique ID in a presentation.": "通过唯一 ID 获取演示文稿中的特定批注。",
     "Get a reply to a comment by its index in a presentation.": "通过索引获取演示文稿中批注的回复。",
     "Get the user ID of the author of a comment reply in a presentation.": "获取演示文稿中批注回复作者的用户 ID。",
+    "Returns all comments from the current slide.": "返回当前幻灯片中的所有批注。",
+    "Get the comments of a single slide in a presentation.": "获取演示文稿中单张幻灯片的批注。",
     "": ""
 }
