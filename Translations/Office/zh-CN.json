@@ -12676,5 +12676,7 @@
     "Read the unique identifier of a comment in a presentation.": "读取演示文稿中批注的唯一标识符。",
     "Returns a comment from the current presentation by its ID.": "通过 ID 从当前演示文稿返回批注。",
     "Fetch a specific comment by its unique ID in a presentation.": "通过唯一 ID 获取演示文稿中的特定批注。",
+    "Get a reply to a comment by its index in a presentation.": "通过索引获取演示文稿中批注的回复。",
+    "Get the user ID of the author of a comment reply in a presentation.": "获取演示文稿中批注回复作者的用户 ID。",
     "": ""
 }
