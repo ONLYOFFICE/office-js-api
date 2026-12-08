@@ -12694,5 +12694,10 @@
     "The sheet after which the copy will be placed. You cannot specify \"after\" if you specify \"before\".": "副本将放置在其后面的工作表。如果指定了 “before”，则不能指定 “after”。",
     "The copy, or null if the sheet cannot be copied.": "副本；如果无法复制工作表，则为 null。",
     "Copy a sheet with its data and formatting to another position in a spreadsheet.": "在电子表格中将工作表及其数据和格式复制到另一个位置。",
+    "Returns the cell to which the current comment is attached.": "返回当前批注所附加的单元格。",
+    "The cell, or null if the comment is attached to the workbook or has been deleted.": "单元格；如果批注附加到工作簿或已被删除，则为 null。",
+    "Find the cell to which a comment is attached in a spreadsheet.": "在电子表格中查找批注所附加的单元格。",
+    "Returns the cells to which the comments of the current worksheet are attached, in the order of the GetComments method.": "按 GetComments 方法的顺序返回当前工作表的批注所附加的单元格。",
+    "Get the cells of all comments on a sheet in a spreadsheet.": "获取电子表格中工作表上所有批注的单元格。",
     "": ""
 }
