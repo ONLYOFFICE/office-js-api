@@ -12689,5 +12689,10 @@
     "The range with the x values of a scatter or bubble chart. An empty string for other charts.": "散点图或气泡图的 X 值区域。对于其他图表，为空字符串。",
     "Get the formulas of the chart series in a spreadsheet.": "获取电子表格中图表系列的公式。",
     "Extend the series of a chart to a new column of data in a spreadsheet.": "在电子表格中将图表系列扩展到新的数据列。",
+    "Copies the current sheet to another location in the workbook. The copy becomes active unless the current sheet is hidden. The copy is named after the current sheet with the next free number in parentheses, for example \"Sheet1 (2)\". If neither the \"before\" nor the \"after\" parameter is specified, the copy is placed after the current sheet.": "将当前工作表复制到工作簿中的另一个位置。除非当前工作表处于隐藏状态，否则副本将成为活动工作表。副本以当前工作表的名称加括号中的下一个可用编号命名，例如 “Sheet1 (2)”。如果未指定 “before” 和 “after” 参数，副本将放置在当前工作表之后。",
+    "The sheet before which the copy will be placed. You cannot specify \"before\" if you specify \"after\".": "副本将放置在其前面的工作表。如果指定了 “after”，则不能指定 “before”。",
+    "The sheet after which the copy will be placed. You cannot specify \"after\" if you specify \"before\".": "副本将放置在其后面的工作表。如果指定了 “before”，则不能指定 “after”。",
+    "The copy, or null if the sheet cannot be copied.": "副本；如果无法复制工作表，则为 null。",
+    "Copy a sheet with its data and formatting to another position in a spreadsheet.": "在电子表格中将工作表及其数据和格式复制到另一个位置。",
     "": ""
 }
