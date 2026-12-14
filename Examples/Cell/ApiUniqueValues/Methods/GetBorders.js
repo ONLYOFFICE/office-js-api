@@ -15,7 +15,7 @@ worksheet.GetRange("A5").SetValue("Orange");
 let range = worksheet.GetRange("A2:A5");
 let formatConditions = range.GetFormatConditions();
 let uniqueValuesCondition = formatConditions.AddUniqueValues();
-uniqueValuesCondition.SetBorders("Bottom", "MediumDashed", Api.RGB(255, 111, 61));
+uniqueValuesCondition.SetBorders("Bottom", "Dashed", Api.RGB(255, 111, 61));
 
 let bottomBorder = uniqueValuesCondition.GetBorders().GetItem("Bottom");
 worksheet.GetRange("C1").SetValue("Bottom border of the unique values:");

@@ -21,8 +21,8 @@ let condition1 = formatConditions.Add("xlCellValue", "xlGreater", "200");
 condition1.SetFillColor(Api.RGB(255, 255, 0));
 
 let borderColor = Api.RGB(255, 0, 0);
-condition1.SetBorders("Top", "Thick", borderColor);
-condition1.SetBorders("Bottom", "Thick", borderColor);
+condition1.SetBorders("Top", "Thin", borderColor);
+condition1.SetBorders("Bottom", "Thin", borderColor);
 
-worksheet.GetRange("C1").SetValue("Borders applied:");
-worksheet.GetRange("C2").SetValue("Red thick top/bottom borders");
+let bottomBorder = condition1.GetBorders().GetItem("Bottom");
+worksheet.GetRange("C1").SetValue("Bottom border of the values greater than 200: " + bottomBorder.GetLineStyle() + ", " + bottomBorder.GetColor().GetHex());

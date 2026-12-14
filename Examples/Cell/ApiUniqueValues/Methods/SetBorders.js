@@ -2,7 +2,7 @@
 
 // How do I outline the repeated values of a range with border lines in a spreadsheet?
 
-// Switch the rule to duplicate values and draw a red frame around each repeated fruit in a spreadsheet.
+// Switch the rule to duplicate values, draw a red frame around each repeated fruit and display the style of its left line in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -19,10 +19,10 @@ let uniqueValuesCondition = formatConditions.AddUniqueValues();
 uniqueValuesCondition.SetDupeUnique("xlDuplicate");
 
 let borderColor = Api.RGB(255, 0, 0);
-uniqueValuesCondition.SetBorders("Top", "Medium", borderColor);
-uniqueValuesCondition.SetBorders("Bottom", "Medium", borderColor);
-uniqueValuesCondition.SetBorders("Left", "Medium", borderColor);
-uniqueValuesCondition.SetBorders("Right", "Medium", borderColor);
+uniqueValuesCondition.SetBorders("Top", "Thin", borderColor);
+uniqueValuesCondition.SetBorders("Bottom", "Thin", borderColor);
+uniqueValuesCondition.SetBorders("Left", "Thin", borderColor);
+uniqueValuesCondition.SetBorders("Right", "Thin", borderColor);
 
-worksheet.GetRange("C1").SetValue("Borders applied:");
-worksheet.GetRange("C2").SetValue("Red frame around the repeated values");
+let leftBorder = uniqueValuesCondition.GetBorders().GetItem("Left");
+worksheet.GetRange("C1").SetValue("Left border of the repeated values: " + leftBorder.GetLineStyle() + ", " + leftBorder.GetColor().GetHex());

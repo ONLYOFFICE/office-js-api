@@ -9,5 +9,5 @@ let range = worksheet.GetRange("B3:D5");
 range.SetBorders("Top", "Thick", Api.RGB(255, 0, 0));
 range.SetBorders("Bottom", "Thick", Api.RGB(0, 112, 192));
 let borders = range.GetBorders();
-worksheet.GetRange("F3").SetValue("Position of the red border of B3:D5: " + borders.GetItem("top").GetIndex());
-worksheet.GetRange("F5").SetValue("Position of the blue border of B3:D5: " + borders.GetItem("bottom").GetIndex());
+worksheet.GetRange("F3").SetValue("Position of the red border of B3:D5: " + borders.GetItem("Top").GetIndex());
+worksheet.GetRange("F5").SetValue("Position of the blue border of B3:D5: " + borders.GetItem("Bottom").GetIndex());
