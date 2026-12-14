@@ -1,6 +1,6 @@
 // View all user roles defined for the form in a PDF.
 
-// How do I see every role that can fill form fields in a PDF?
+// Get every role that can fill form fields in a PDF.
 
 // List all the role names in their filling order in a PDF.
 

@@ -1,6 +1,6 @@
 // Delete a role from a PDF.
 
-// How do I remove a role that is no longer needed in a PDF?
+// The fields of the removed role can be passed to another role in a PDF.
 
 // Remove a role, delegate its fields to another role and show the remaining roles in a PDF.
 

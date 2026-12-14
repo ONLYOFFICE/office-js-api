@@ -1,6 +1,6 @@
 // Count how many user roles are set up for the form in a PDF.
 
-// How do I find out how many roles exist in a PDF?
+// Find out how many roles exist in a PDF.
 
 // Check the total number of roles that have been created in a PDF.
 

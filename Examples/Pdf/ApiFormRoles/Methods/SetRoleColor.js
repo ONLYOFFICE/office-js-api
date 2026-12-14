@@ -1,6 +1,6 @@
 // Assign a color to a role in a PDF.
 
-// How do I apply a specific color to identify a role in a PDF?
+// Apply a specific color to identify a role in a PDF.
 
 // Change the role color to highlight the fields of this role in a PDF.
 

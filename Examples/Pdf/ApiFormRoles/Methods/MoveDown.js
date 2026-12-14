@@ -1,6 +1,6 @@
 // Shift a role to a lower position in the fill order in a PDF.
 
-// How do I change the order of roles to place one later in the sequence in a PDF?
+// Change the order of roles to place one later in the sequence in a PDF.
 
 // Make a role the last one to fill and display the updated order in a PDF.
 

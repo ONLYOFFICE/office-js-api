@@ -1,6 +1,6 @@
 // Check if a role exists in a PDF.
 
-// How do I verify whether a specific role is available in a PDF?
+// Verify whether a specific role is available in a PDF.
 
 // Test for the presence of a role and display the result in a PDF.
 
