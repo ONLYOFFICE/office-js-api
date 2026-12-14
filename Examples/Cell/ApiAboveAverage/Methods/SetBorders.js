@@ -2,7 +2,7 @@
 
 // How do I outline the values above the average with border lines in a spreadsheet?
 
-// Draw a thick green frame around each value above the average in a spreadsheet.
+// Draw a thin green frame around each value above the average and display the style of its top line in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -17,10 +17,10 @@ let formatConditions = dataRange.GetFormatConditions();
 let aboveAverageCondition = formatConditions.AddAboveAverage();
 
 let borderColor = Api.RGB(0, 176, 80);
-aboveAverageCondition.SetBorders("Top", "Thick", borderColor);
-aboveAverageCondition.SetBorders("Bottom", "Thick", borderColor);
-aboveAverageCondition.SetBorders("Left", "Thick", borderColor);
-aboveAverageCondition.SetBorders("Right", "Thick", borderColor);
+aboveAverageCondition.SetBorders("Top", "Thin", borderColor);
+aboveAverageCondition.SetBorders("Bottom", "Thin", borderColor);
+aboveAverageCondition.SetBorders("Left", "Thin", borderColor);
+aboveAverageCondition.SetBorders("Right", "Thin", borderColor);
 
-worksheet.GetRange("C1").SetValue("Borders applied:");
-worksheet.GetRange("C2").SetValue("Green frame around the values above the average");
+let topBorder = aboveAverageCondition.GetBorders().GetItem("Top");
+worksheet.GetRange("C1").SetValue("Top border of the values above the average: " + topBorder.GetLineStyle() + ", " + topBorder.GetColor().GetHex());

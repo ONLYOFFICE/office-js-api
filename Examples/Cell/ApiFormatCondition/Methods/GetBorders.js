@@ -2,7 +2,7 @@
 
 // How do I read the border lines that a formatting condition adds to the cells it formats in a spreadsheet?
 
-// Draw a thick red top border and a double blue bottom border with a rule, then display the style and color of each border of the rule in a spreadsheet.
+// Draw a thin red top border with a rule, then display the style and color of this border of the rule in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -15,15 +15,8 @@ worksheet.GetRange("A6").SetValue(75);
 
 let dataRange = worksheet.GetRange("A2:A6");
 let formatConditions = dataRange.GetFormatConditions();
-let condition = formatConditions.Add("xlCellValue", "xlGreater", "200");
-condition.SetBorders("Top", "Thick", Api.RGB(255, 0, 0));
-condition.SetBorders("Bottom", "Double", Api.RGB(0, 112, 192));
+let condition1 = formatConditions.Add("xlCellValue", "xlGreater", "200");
+condition1.SetBorders("Top", "Thin", Api.RGB(255, 0, 0));
 
-let borders = condition.GetBorders();
-let positions = ["Top", "Bottom", "Left", "Right"];
-worksheet.GetRange("C1").SetValue("Borders of the rule for values greater than 200:");
-for (let i = 0; i < positions.length; i++) {
-    let border = borders.GetItem(positions[i]);
-    let color = border.GetColor();
-    worksheet.GetRange("C" + (i + 2)).SetValue(positions[i] + ": " + border.GetLineStyle() + (color ? ", " + color.GetHex() : ""));
-}
+let topBorder = condition1.GetBorders().GetItem("Top");
+worksheet.GetRange("C1").SetValue("Top border of the values greater than 200: " + topBorder.GetLineStyle() + ", " + topBorder.GetColor().GetHex());

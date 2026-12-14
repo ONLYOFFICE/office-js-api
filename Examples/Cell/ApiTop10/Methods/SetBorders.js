@@ -2,7 +2,7 @@
 
 // How do I mark the highest values of a range with border lines in a spreadsheet?
 
-// Draw double blue lines above and below each of the two highest scores in a spreadsheet.
+// Draw dash-dot blue lines above and below each of the two highest scores and display the style of the top line in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -18,8 +18,8 @@ let top10Condition = formatConditions.AddTop10();
 top10Condition.SetRank(2);
 
 let borderColor = Api.RGB(0, 112, 192);
-top10Condition.SetBorders("Top", "Double", borderColor);
-top10Condition.SetBorders("Bottom", "Double", borderColor);
+top10Condition.SetBorders("Top", "DashDot", borderColor);
+top10Condition.SetBorders("Bottom", "DashDot", borderColor);
 
-worksheet.GetRange("C1").SetValue("Borders applied:");
-worksheet.GetRange("C2").SetValue("Double blue lines above and below the top 2 scores");
+let topBorder = top10Condition.GetBorders().GetItem("Top");
+worksheet.GetRange("C1").SetValue("Top border of the top 2 scores: " + topBorder.GetLineStyle() + ", " + topBorder.GetColor().GetHex());

@@ -2,15 +2,12 @@
 
 // How do I check whether a border is thin, thick, dashed or double in a spreadsheet?
 
-// Draw a thick top border and a dashed bottom border, then display the line styles of the borders and null for an edge with different lines in a spreadsheet.
+// Draw a thick top border on a range and a dotted one on the next cell, then display the line style of each top border in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
-let range = worksheet.GetRange("B3:D5");
-range.SetBorders("Top", "Thick", Api.RGB(0, 0, 0));
-range.SetBorders("Bottom", "MediumDashed", Api.RGB(0, 0, 0));
-let borders = range.GetBorders();
-worksheet.GetRange("F3").SetValue("Top border style of B3:D5: " + borders.GetItem("Top").GetLineStyle());
-worksheet.GetRange("F4").SetValue("Left border style of B3:D5: " + borders.GetItem("Left").GetLineStyle());
-worksheet.GetRange("F5").SetValue("Bottom border style of B3:D5: " + borders.GetItem("Bottom").GetLineStyle());
+worksheet.GetRange("B3:D5").SetBorders("Top", "Thick", Api.RGB(0, 0, 0));
+worksheet.GetRange("E3").SetBorders("Top", "Dotted", Api.RGB(0, 0, 0));
+let topBorder = worksheet.GetRange("B3:D5").GetBorders().GetItem("Top");
 let widerTopBorder = worksheet.GetRange("B3:E5").GetBorders().GetItem("Top");
-worksheet.GetRange("F6").SetValue("Top border style of B3:E5, where E3 has no top border: " + widerTopBorder.GetLineStyle());
+worksheet.GetRange("G3").SetValue("Top border style of B3:D5: " + topBorder.GetLineStyle());
+worksheet.GetRange("G4").SetValue("Top border style of B3:E5, which is the style of B3: " + widerTopBorder.GetLineStyle());

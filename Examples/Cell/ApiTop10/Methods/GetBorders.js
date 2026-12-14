@@ -16,8 +16,8 @@ let range = worksheet.GetRange("A2:A5");
 let formatConditions = range.GetFormatConditions();
 let top10Condition = formatConditions.AddTop10();
 top10Condition.SetRank(2);
-top10Condition.SetBorders("Left", "Thick", Api.RGB(255, 0, 0));
-top10Condition.SetBorders("Right", "Thick", Api.RGB(255, 0, 0));
+top10Condition.SetBorders("Left", "Thin", Api.RGB(255, 0, 0));
+top10Condition.SetBorders("Right", "Thin", Api.RGB(255, 0, 0));
 
 let borders = top10Condition.GetBorders();
 let leftBorder = borders.GetItem("Left");
