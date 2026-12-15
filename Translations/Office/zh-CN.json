@@ -12935,5 +12935,11 @@
     "A numbering type which will be added to the paragraph.": "将添加到段落的编号类型。",
     "A Base64 encoded string without the data URL prefix.": "不带数据 URL 前缀的 Base64 编码字符串。",
     "Sets the name of the current drawing.\n\nOLE objects do not support a custom name, so for them this method always returns false.": "设置当前绘图对象的名称。\n\nOLE 对象不支持自定义名称，因此对于 OLE 对象，此方法始终返回 false。",
+    "Get the title of a protected range in a spreadsheet.": "获取电子表格中受保护区域的标题。",
+    "Get the cell range of a protected range in a spreadsheet.": "获取电子表格中受保护区域的单元格区域。",
+    "Get the access level of all users of a protected range in a spreadsheet.": "获取电子表格中受保护区域对所有用户的访问级别。",
+    "Returns the title of the current protected range.": "返回当前受保护区域的标题。",
+    "Returns the cell range of the current protected range.": "返回当前受保护区域的单元格区域。",
+    "Returns the type of the \"Anyone\" user of the current protected range.": "返回当前受保护区域中\"任何人\"用户的类型。",
     "": ""
 }
