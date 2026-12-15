@@ -12832,5 +12832,11 @@
     "Check whether the text of a shape fits the shape in a presentation.": "检查演示文稿中形状的文本是否适合该形状。",
     "Find the drawings of a slide which do not fit in a presentation.": "在演示文稿中查找幻灯片上不适合的绘图。",
     "Sets the name of the current drawing.\n\nOLE objects do not support a custom name, so for them this method always returns false.": "设置当前绘图对象的名称。\n\nOLE 对象不支持自定义名称，因此对于 OLE 对象，此方法始终返回 false。",
+    "Get the title of a protected range in a spreadsheet.": "获取电子表格中受保护区域的标题。",
+    "Get the cell range of a protected range in a spreadsheet.": "获取电子表格中受保护区域的单元格区域。",
+    "Get the access level of all users of a protected range in a spreadsheet.": "获取电子表格中受保护区域对所有用户的访问级别。",
+    "Returns the title of the current protected range.": "返回当前受保护区域的标题。",
+    "Returns the cell range of the current protected range.": "返回当前受保护区域的单元格区域。",
+    "Returns the type of the \"Anyone\" user of the current protected range.": "返回当前受保护区域中\"任何人\"用户的类型。",
     "": ""
 }
