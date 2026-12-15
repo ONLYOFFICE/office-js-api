@@ -5,6 +5,8 @@
 // Hide a protected range from everyone and display its access level in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
-let protectedRange = worksheet.AddProtectedRange("Budget", "Sheet1!$A$1:$B$3");
+worksheet.AddProtectedRange("protectedRange", "$A$1:$B$1");
+let protectedRange = worksheet.GetProtectedRange("protectedRange");
 protectedRange.SetAnyoneType("NotView");
-worksheet.GetRange("D1").SetValue("Access level of anyone: " + protectedRange.GetAnyoneType());
+let anyoneType = protectedRange.GetAnyoneType();
+worksheet.GetRange("A3").SetValue("Type: " + anyoneType);
