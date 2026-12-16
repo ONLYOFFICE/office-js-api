@@ -551,7 +551,6 @@
     "Checks if the document is in the filling form mode.": "检查文档是否处于表单填写模式。",
     "Checks if the document is in the filling PDF form mode.": "检查文档是否处于 PDF 表单填写模式。",
     "The function called when the list of reasons for disabling the editor toolbar changes.": "当禁用编辑器工具栏的原因列表发生更改时调用的函数。",
-    "The reasons why the editor toolbar is disabled. An empty array means that the editor toolbar is not disabled.": "编辑器工具栏被禁用的原因。空数组表示编辑器工具栏未被禁用。",
     "Disable the plugin toolbar button only when the connection to the server is lost.": "仅在与服务器的连接断开时禁用插件工具栏按钮。",
     "Returns the reasons why the editor toolbar is disabled, the same as the onChangeToolbarDisableReasons event passes.": "返回编辑器工具栏被禁用的原因，与 onChangeToolbarDisableReasons 事件传递的相同。",
     "Log the reasons why the editor toolbar is disabled when the plugin starts.": "记录插件启动时编辑器工具栏被禁用的原因。",
@@ -599,7 +598,6 @@
     "Rejects the specified review change.": "拒绝指定的审阅修订。",
     "Resolves the specified comments.": "解决指定的批注。",
     "Specifies whether to select the commented text (**true**) or only move a cursor to its start (**false**).": "指定是选中批注文本（**true**）还是仅将光标移动到其开头（**false**）。",
-    "The review change ID received in the \"onReviewOutlineUpdate\" event.": "在 \"onReviewOutlineUpdate\" 事件中收到的审阅修订 ID。",
     "Specifies whether to select the review change (**true**) or only move a cursor to its start (**false**).": "指定是选中审阅修订（**true**）还是仅将光标移动到其开头（**false**）。",
     "The vertical text align in the watermark shape: **0** - bottom, **1** - center, **4** - top. The default value is **1**.": "水印形状中的垂直文本对齐方式：**0**：底部，**1**：居中，**4**：顶部。默认值为 **1**。",
     "Where the watermark is drawn: **screen** - in the editor, **print** - when the document is printed, **download** - in the downloaded file. A single string is the same as an array of one value. The empty array [] means that the watermark is not drawn. The default value is **[\"screen\", \"print\", \"download\"]**.": "水印的绘制位置：**screen**：在编辑器中，**print**：打印文档时，**download**：在下载的文件中。单个字符串等同于包含一个值的数组。空数组 [] 表示不绘制水印。默认值为 **[\"screen\", \"print\", \"download\"]**。",
@@ -633,5 +631,7 @@
     "The author of the review change. Present only for review changes.": "审阅修订的作者。仅对审阅修订存在。",
     "The added or removed text. Present only for the \"TextAdd\" and \"TextRem\" types.": "添加或删除的文本。仅在 \"TextAdd\" 和 \"TextRem\" 类型中存在。",
     "The type of the item in the common list of review changes and comments: a comment or a review change of the specified type.": "审阅修订和批注公共列表中项的类型：批注或指定类型的审阅修订。",
+    "The review change ID received in the \"onReviewOutlineUpdate\" event. The ID is valid until the next update of the paragraph or table which contains the review change.": "在 \"onReviewOutlineUpdate\" 事件中收到的审阅修订 ID。该 ID 在包含此审阅修订的段落或表格下次更新之前有效。",
+    "The reasons why the editor toolbar is disabled. An empty array means that the editor toolbar is not disabled. Possible values: `not-loaded` - the document is still loading, `reconnect` - the connection to the server is lost and the editor is reconnecting, `refresh-file` - the document is being reloaded from the server, `disconnect` - editing has ended, for example, when the version history is opened or the editing session expires, `background-open` - the spreadsheet is still opening in the background, `show-about` - the About panel is open, `send-for-signing` - the document is being sent for signing, `unknown` - any other reason. The `not-loaded`, `refresh-file`, `background-open` and `show-about` reasons disable the plugin toolbar buttons even if their `ignoreDisabledToolbar` property is set.": "编辑器工具栏被禁用的原因。空数组表示编辑器工具栏未被禁用。可能的值：`not-loaded`：文档仍在加载；`reconnect`：与服务器的连接已断开，编辑器正在重新连接；`refresh-file`：正在从服务器重新加载文档；`disconnect`：编辑已结束，例如打开了版本历史记录或编辑会话已过期；`background-open`：电子表格仍在后台打开；`show-about`：“关于”面板已打开；`send-for-signing`：正在发送文档以供签名；`unknown`：任何其他原因。`not-loaded`、`refresh-file`、`background-open` 和 `show-about` 原因会禁用插件工具栏按钮，即使已设置这些按钮的 `ignoreDisabledToolbar` 属性。",
     "": ""
 }
