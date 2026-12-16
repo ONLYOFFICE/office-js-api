@@ -1,1 +1,5 @@
-{}
+{
+    "": "",
+    "The review change ID received in the \"onReviewOutlineUpdate\" event.": "在 \"onReviewOutlineUpdate\" 事件中收到的审阅修订 ID。",
+    "The reasons why the editor toolbar is disabled. An empty array means that the editor toolbar is not disabled.": "编辑器工具栏被禁用的原因。空数组表示编辑器工具栏未被禁用。"
+}
