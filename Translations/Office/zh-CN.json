@@ -12941,5 +12941,8 @@
     "Returns the title of the current protected range.": "返回当前受保护区域的标题。",
     "Returns the cell range of the current protected range.": "返回当前受保护区域的单元格区域。",
     "Returns the type of the \"Anyone\" user of the current protected range.": "返回当前受保护区域中\"任何人\"用户的类型。",
+    "Delete a protected range from a spreadsheet.": "删除电子表格中的受保护区域。",
+    "Find a protected range by its title, delete it and display the number of the remaining ranges in a spreadsheet.": "在电子表格中按标题查找受保护区域，将其删除并显示剩余区域的数量。",
+    "Deletes the current protected range.": "删除当前受保护区域。",
     "": ""
 }
