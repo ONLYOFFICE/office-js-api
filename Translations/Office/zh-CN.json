@@ -12847,5 +12847,10 @@
     "Returns the direction (reading order) of the text in the current cell range. Only the cell format is read: the reading order of table styles and of conditional formatting is not included.": "返回当前单元格范围中文本的方向（阅读顺序）。仅读取单元格格式：不包括表格样式和条件格式的阅读顺序。",
     "Returns or sets the vertical alignment of the text in the current cell range.": "返回或设置当前单元格范围中文本的垂直对齐方式。",
     "Returns or sets the horizontal alignment of the text in the current cell range. Only 'left', 'right', 'center' and 'justify' can be set.": "返回或设置当前单元格范围中文本的水平对齐方式。只能设置 'left'、'right'、'center' 和 'justify'。",
+    "Sets the horizontal alignment of the text in the current cell range. The \"general\" value means that the alignment depends on the cell value type.": "设置当前单元格范围中文本的水平对齐方式。“general” 值表示对齐方式取决于单元格值的类型。",
+    "Returns or sets the horizontal alignment of the text in the current cell range.": "返回或设置当前单元格范围中文本的水平对齐方式。",
+    "Returns the information about the wrapping cell style. Only the cell format is read: the wrapping of table styles and of conditional formatting is not included.": "返回有关单元格自动换行样式的信息。仅读取单元格格式：不包括表格样式和条件格式的自动换行。",
+    "Returns the current range angle. Only the cell format is read: the angle of table styles and of conditional formatting is not included.": "返回当前范围的角度。仅读取单元格格式：不包括表格样式和条件格式的角度。",
+    "Specifies the range angle: an Angle value, a number of degrees from -90 to 90 or 255 for vertical text. The fractional part of the number is dropped.": "指定范围角度：Angle 值、-90 到 90 之间的度数，或表示竖排文字的 255。数字的小数部分将被舍去。",
     "": ""
 }
