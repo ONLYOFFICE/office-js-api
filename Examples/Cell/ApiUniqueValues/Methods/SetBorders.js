@@ -2,7 +2,7 @@
 
 // How do I outline the repeated values of a range with border lines in a spreadsheet?
 
-// Switch the rule to duplicate values, draw a red frame around each repeated fruit and display the style of its left line in a spreadsheet.
+// Switch the rule to duplicate values, draw a red frame around each repeated fruit and display the style and the color of its left line in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 

@@ -12868,7 +12868,6 @@
     "Set the color of a range border in a spreadsheet.": "设置电子表格中单元格区域边框的颜色。",
     "Get the weight of a range border in a spreadsheet.": "获取电子表格中单元格区域边框的粗细。",
     "Set the weight of a range border in a spreadsheet.": "设置电子表格中单元格区域边框的粗细。",
-    "Get the borders of a table style element in a spreadsheet.": "获取电子表格中表格样式元素的边框。",
     "Set the medium weight for a cell border.": "为单元格边框设置中等粗细。",
     "Returns the number of borders in the collection: the four edges and the two diagonals for a cell range, the four edges for a conditional formatting rule. The inside positions are not counted, but they can be got with the [ApiBorders#GetItem](../ApiBorders/Methods/GetItem.md) method.": "返回集合中的边框数量：单元格区域为四条边缘和两条对角线，条件格式规则为四条边缘。内部位置不计入数量，但可以通过 [ApiBorders#GetItem](../ApiBorders/Methods/GetItem.md) 方法获取。",
     "Returns the number of borders in the collection: the four edges and the two diagonals for a cell range, the four edges for a conditional formatting rule. The inside positions are not counted, but they can be got with the [ApiBorders#GetItem](../../ApiBorders/Methods/GetItem.md) method.": "返回集合中的边框数量：单元格区域为四条边缘和两条对角线，条件格式规则为四条边缘。内部位置不计入数量，但可以通过 [ApiBorders#GetItem](../../ApiBorders/Methods/GetItem.md) 方法获取。",
@@ -12902,5 +12901,7 @@
     "Returns or sets the color of the border.": "返回或设置边框的颜色。",
     "Returns or sets the weight of the border.": "返回或设置边框的粗细。",
     "Specifies the weight of the cell border.": "指定单元格边框的粗细。",
+    "A variable that represents an [ApiBorders](../ApiBorders.md) class.": "表示 [ApiBorders](../ApiBorders.md) 类的变量。",
+    "A variable that represents an [ApiBorder](../ApiBorder.md) class.": "表示 [ApiBorder](../ApiBorder.md) 类的变量。",
     "": ""
 }
