@@ -1,9 +1,11 @@
+const newWindow = new window.Asc.PluginWindow();
+
 let variation = {
-    url : location.href.replace(file, 'modal.html'),
+    url : new URL('modal.html', location.href).href + '?windowID=' + newWindow.id,
     description : window.Asc.plugin.tr('Warning'),
     isVisual : true,
     isModal : true,
-    EditorsSupport : ['word', 'cell', 'slide'],
+    EditorsSupport : ['word', 'cell', 'slide', 'pdf'],
     size : [350, 100],
     buttons : [
         {
@@ -16,4 +18,9 @@ let variation = {
         }
     ]
 };
-window.Asc.plugin.executeMethod ("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", variation]);
+window.Asc.plugin.executeMethod ("ShowWindow", [newWindow.id, variation]);
+window.Asc.plugin.button = function (id, windowId) {
+    if (windowId) {
+        window.Asc.plugin.executeMethod ("CloseWindow", [windowId]);
+    }
+};
