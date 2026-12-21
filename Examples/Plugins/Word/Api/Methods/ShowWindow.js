@@ -1,5 +1,8 @@
+// The windowID parameter in the URL connects the window page to the plugin.
+
+let modalWindow = new window.Asc.PluginWindow();
 let variation = {
-    url : location.href.replace(file, 'modal.html'),
+    url : location.href.replace(file, 'modal.html') + '?windowID=' + modalWindow.id,
     description : window.Asc.plugin.tr('Warning'),
     isVisual : true,
     isModal : true,
@@ -16,4 +19,4 @@ let variation = {
         }
     ]
 };
-window.Asc.plugin.executeMethod ("ShowWindow", ["iframe_asc.{BE5CBF95-C0AD-4842-B157-AC40FEDD9841}", variation]);
+window.Asc.plugin.executeMethod ("ShowWindow", [modalWindow.id, variation]);
