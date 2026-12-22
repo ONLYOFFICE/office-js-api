@@ -2,7 +2,7 @@
 
 // How do I read the border lines that mark the highest values in a spreadsheet?
 
-// Draw red side borders around the two highest scores, then display the left border and the top border of the rule in a spreadsheet.
+// Draw red side borders around the two highest scores, then display the left border of the rule and its top border, which the rule does not set, in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -22,4 +22,4 @@ top10Condition.SetBorders("Right", "Thin", Api.RGB(255, 0, 0));
 let borders = top10Condition.GetBorders();
 let leftBorder = borders.GetItem("Left");
 worksheet.GetRange("C1").SetValue("Left border of the top 2 scores: " + leftBorder.GetLineStyle() + ", " + leftBorder.GetColor().GetHex());
-worksheet.GetRange("C2").SetValue("Top border of the top 2 scores: " + borders.GetItem("Top").GetLineStyle());
+worksheet.GetRange("C2").SetValue("Top border that the rule does not set: " + borders.GetItem("Top").GetLineStyle());
