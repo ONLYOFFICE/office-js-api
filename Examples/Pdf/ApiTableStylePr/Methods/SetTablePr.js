@@ -1,4 +1,4 @@
-// Modify the wholeTable conditional style of a named table style and apply it to a table.
+// Modify the wholeTable conditional style of a named table style and apply it to a table in a PDF.
 
 // The table properties stored in a conditional style part are updated.
 
