@@ -12963,5 +12963,15 @@
     "Returns the information about the wrapping cell style. Only the cell format is read: the wrapping of table styles and of conditional formatting is not included.": "返回有关单元格自动换行样式的信息。仅读取单元格格式：不包括表格样式和条件格式的自动换行。",
     "Returns the current range angle. Only the cell format is read: the angle of table styles and of conditional formatting is not included.": "返回当前范围的角度。仅读取单元格格式：不包括表格样式和条件格式的角度。",
     "Specifies the range angle: an Angle value, a number of degrees from -90 to 90 or 255 for vertical text. The number is rounded down to a whole number before the check.": "指定范围角度：Angle 值、-90 到 90 之间的度数，或表示竖排文字的 255。数字先向下取整为整数，再进行范围检查。",
+    "Creates a group of drawings.\n\n:::note\nThe drawings must not be added to the document. To group the drawings which are already on a page, use the [ApiPage#GroupDrawings](../../ApiPage/Methods/GroupDrawings.md) method.\n:::": "创建绘图对象组。\n\n:::note\n绘图对象不得已添加到文档中。要组合页面上已有的绘图对象，请使用 [ApiPage#GroupDrawings](../../ApiPage/Methods/GroupDrawings.md) 方法。\n:::",
+    "The group, or null if the drawings cannot be grouped.": "绘图对象组；如果无法组合绘图对象，则为 null。",
+    "Groups an array of drawings on the current page.": "将当前页面上的绘图对象数组组合在一起。",
+    "The group, or null if the drawings are not on the current page or cannot be grouped.": "绘图对象组；如果绘图对象不在当前页面上或无法组合，则为 null。",
+    "The array of the ungrouped objects, or null if the group is not on a page, is inside another group or cannot be ungrouped.": "取消组合后的对象数组；如果该组不在页面上、位于另一个组内或无法取消组合，则为 null。",
+    "Group multiple shapes together in a PDF.": "在 PDF 中将多个形状组合在一起。",
+    "Group shapes which are already on a page in a PDF.": "在 PDF 中组合页面上已有的形状。",
+    "Duplicate a group of drawings in a PDF.": "在 PDF 中复制绘图组。",
+    "Get the type of a group of drawings in a PDF.": "获取 PDF 中绘图组的类型。",
+    "Split a group of drawings into separate shapes in a PDF.": "在 PDF 中将绘图组拆分为单独的形状。",
     "": ""
 }
