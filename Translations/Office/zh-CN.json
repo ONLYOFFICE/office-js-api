@@ -12994,5 +12994,6 @@
     "Get the table properties from the table style part in a PDF.": "在 PDF 中从表格样式部分获取表格属性。",
     "Get the type of the conditional formatting region in a PDF.": "在 PDF 中获取条件格式区域的类型。",
     "Modify the wholeTable conditional style of a named table style and apply it to a table in a PDF.": "在 PDF 中修改命名表格样式的 wholeTable 条件样式并将其应用于表格。",
+    "Defines how the tab will be specified in the resulting string. Any string can be used. The default symbol is \"\\t\".": "定义在结果字符串中如何指定制表符。可以使用任何字符串。默认符号为 “\\t”。",
     "": ""
 }
