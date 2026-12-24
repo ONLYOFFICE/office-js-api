@@ -10,7 +10,7 @@ for (let i = 0; i < 8; ++i) {
 	let numLvl = numbering.GetLevel(i);
 	let formatString = "";
 	for (let nTempLvl = 0; nTempLvl <= i; ++nTempLvl) 
-		formatString += "%" + nTempLvl + ".";
+		formatString += "%" + (nTempLvl + 1) + ".";
 	numLvl.SetCustomType("lowerRoman", formatString, "left");
 	numLvl.SetStart(i + 1);
 	numLvl.SetSuff("space");

@@ -24,6 +24,10 @@ let paragraph5 = Api.CreateParagraph();
 paragraph5.AddText("The document side bar will contain the Comment menu option.");
 doc.Push(paragraph5);
 Api.AddComment(paragraph4, "You can set the comment option in the permissions section of the document initialization", "Mark Pottato");
+doc.GetAllComments().forEach(function (comment) {
+	comment.SetTime(1705276800000);
+	comment.SetTimeUTC(1705276800000);
+});
 let commentsReport = doc.GetCommentsReport();
 let paragraph = Api.CreateParagraph();
 paragraph.AddLineBreak();
@@ -60,7 +64,7 @@ for (let userName in commentsReport) {
 		let commentInfo = commentsReport[userName][i];
 		fillCell(rowIndex, 0, "");
 		cells.push(table.GetRow(rowIndex).GetCell(0));
-		fillCell(rowIndex, 1, (new Date(commentInfo["Date"])).toString());
+		fillCell(rowIndex, 1, (new Date(commentInfo["Date"])).toISOString().slice(0, 10));
 		fillCell(rowIndex, 2, commentInfo["IsAnswer"] === true ? "answer" : "comment");
 		if (commentInfo["IsAnswer"] !== true) 
 		{
