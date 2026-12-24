@@ -1,27 +1,38 @@
 // Define which portion of the data a top 10 conditional formatting rule evaluates in a spreadsheet.
 
-// How do I extend a top 10 rule from the current selection to the whole sheet in a spreadsheet?
+// How do I extend a top 10 rule from the selected values to all values of a pivot table in a spreadsheet?
 
 // Widen the comparison area for a highlight rule by changing its scope in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
-worksheet.GetRange("A1").SetValue("Sales Data");
-worksheet.GetRange("A2").SetValue(100);
-worksheet.GetRange("A3").SetValue(250);
-worksheet.GetRange("A4").SetValue(150);
-worksheet.GetRange("A5").SetValue(300);
-worksheet.GetRange("A6").SetValue(75);
+worksheet.GetRange("A1").SetValue("Region");
+worksheet.GetRange("B1").SetValue("Sales");
+worksheet.GetRange("A2").SetValue("East");
+worksheet.GetRange("B2").SetValue(100);
+worksheet.GetRange("A3").SetValue("West");
+worksheet.GetRange("B3").SetValue(250);
+worksheet.GetRange("A4").SetValue("North");
+worksheet.GetRange("B4").SetValue(150);
+worksheet.GetRange("A5").SetValue("South");
+worksheet.GetRange("B5").SetValue(300);
 
-let dataRange = worksheet.GetRange("A2:A6");
-let formatConditions = dataRange.GetFormatConditions();
+let dataRange = Api.GetRange("'Sheet1'!$A$1:$B$5");
+let pivotTable = Api.InsertPivotNewWorksheet(dataRange);
+pivotTable.AddFields({ rows: "Region" });
+pivotTable.AddDataField("Sales");
 
-let condition1 = formatConditions.AddTop10();
-condition1.SetFillColor(Api.RGB(255, 255, 0));
+let pivotWorksheet = Api.GetActiveSheet();
 
-let scopeBefore = condition1.GetScopeType();
-condition1.SetScopeType("xlDataFieldScope");
-let scopeAfter = condition1.GetScopeType();
+let formatConditions = pivotWorksheet.GetRange("B4:B5").GetFormatConditions();
+let top10 = formatConditions.AddTop10();
+top10.SetRank(2);
+top10.SetFillColor(Api.RGB(255, 255, 0));
 
-worksheet.GetRange("C1").SetValue("Scope before: " + scopeBefore);
-worksheet.GetRange("C2").SetValue("Scope after: " + scopeAfter);
+let scopeBefore = top10.GetScopeType();
+top10.SetScopeType("xlDataFieldScope");
+let scopeAfter = top10.GetScopeType();
+
+pivotWorksheet.GetRange("D3").SetValue("Scope before: " + scopeBefore);
+pivotWorksheet.GetRange("D4").SetValue("Scope after: " + scopeAfter);
+pivotWorksheet.GetRange("D5").SetValue("Cells of the rule: " + top10.GetAppliesTo().GetAddress(false, false));

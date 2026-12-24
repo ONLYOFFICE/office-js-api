@@ -2,7 +2,7 @@
 
 // How do I find out the scope setting of a unique-values conditional formatting rule in a spreadsheet?
 
-// Verify whether a unique-values rule is scoped to the whole sheet or a specific selection in a spreadsheet.
+// Verify whether a unique-values rule is scoped to a pivot table or a specific selection in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
