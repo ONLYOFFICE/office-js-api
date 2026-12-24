@@ -1,8 +1,8 @@
-// Stop the evaluation of the lower priority formatting rules when a rule is fulfilled in a spreadsheet.
+// Let the lower priority formatting rules be applied together with a fulfilled rule in a spreadsheet.
 
-// How do I prevent the other conditional formatting rules from being applied to the cells which are already highlighted in a spreadsheet?
+// How do I apply several conditional formatting rules to the same cells in a spreadsheet?
 
-// Keep the number format of the cells greater than 200 untouched by the second rule in a spreadsheet.
+// Add the number format of the second rule to the cells which are already highlighted by the first one in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -20,9 +20,9 @@ let condition1 = formatConditions.Add("xlCellValue", "xlGreater", "200");
 let condition2 = formatConditions.Add("xlCellValue", "xlGreater", "20");
 
 condition1.SetFillColor(Api.RGB(255, 0, 0));
-condition1.SetStopIfTrue(true);
+condition1.SetStopIfTrue(false);
 
 condition2.SetFillColor(Api.RGB(0, 255, 0));
 condition2.SetNumberFormat("0.00");
 
-worksheet.GetRange("C1").SetValue("The cells greater than 200 keep the general number format");
+worksheet.GetRange("C1").SetValue("The cells greater than 200 get the number format of the second rule too");

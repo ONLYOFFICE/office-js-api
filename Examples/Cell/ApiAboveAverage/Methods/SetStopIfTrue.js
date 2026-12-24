@@ -1,8 +1,8 @@
-// Stop the evaluation of the lower priority formatting rules when an above average rule is fulfilled in a spreadsheet.
+// Let the lower priority formatting rules be applied together with a fulfilled above average rule in a spreadsheet.
 
-// How do I prevent the other formatting rules from being applied to the above average cells in a spreadsheet?
+// How do I apply the other formatting rules to the above average cells in a spreadsheet?
 
-// Keep the above average cells formatted by the first rule only in a spreadsheet.
+// Add the number format of the second rule to the above average cells in a spreadsheet.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -20,8 +20,8 @@ let aboveAverage = formatConditions.AddAboveAverage();
 let condition = formatConditions.Add("xlCellValue", "xlGreater", "20");
 
 aboveAverage.SetFillColor(Api.RGB(255, 255, 0));
-aboveAverage.SetStopIfTrue(true);
+aboveAverage.SetStopIfTrue(false);
 
 condition.SetNumberFormat("0.00");
 
-worksheet.GetRange("C1").SetValue("The above average cells keep the general number format");
+worksheet.GetRange("C1").SetValue("The above average cells get the number format of the second rule too");
