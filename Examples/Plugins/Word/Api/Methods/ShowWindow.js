@@ -1,12 +1,11 @@
-// The windowID parameter in the URL connects the window page to the plugin.
+const newWindow = new window.Asc.PluginWindow();
 
-let modalWindow = new window.Asc.PluginWindow();
 let variation = {
-    url : location.href.replace(file, 'modal.html') + '?windowID=' + modalWindow.id,
+    url : new URL('modal.html', location.href).href + '?windowID=' + newWindow.id,
     description : window.Asc.plugin.tr('Warning'),
     isVisual : true,
     isModal : true,
-    EditorsSupport : ['word', 'cell', 'slide'],
+    EditorsSupport : ['word', 'cell', 'slide', 'pdf'],
     size : [350, 100],
     buttons : [
         {
@@ -19,4 +18,9 @@ let variation = {
         }
     ]
 };
-window.Asc.plugin.executeMethod ("ShowWindow", [modalWindow.id, variation]);
+window.Asc.plugin.executeMethod ("ShowWindow", [newWindow.id, variation]);
+window.Asc.plugin.button = function (id, windowId) {
+    if (windowId) {
+        window.Asc.plugin.executeMethod ("CloseWindow", [windowId]);
+    }
+};
