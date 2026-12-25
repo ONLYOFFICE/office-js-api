@@ -38,6 +38,6 @@ pivotTable.AddDataField('Price');
 
 let dataFields = pivotTable.GetDataFields();
 for (let i = 0; i < dataFields.length; i += 1) {
-    dataFields[i].SetName('Count of Price' + (i + 1));
     dataFields[i].SetFunction('Count');
+    dataFields[i].SetName('Count of Price' + (i + 1));
 }
