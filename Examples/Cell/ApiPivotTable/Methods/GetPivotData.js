@@ -1,8 +1,8 @@
 // Extract a specific summarized value from a pivot table by field and item in a spreadsheet.
 
-// How do I look up a single aggregated number for a particular row or column intersection in a spreadsheet?
+// The pivot table breaks down prices by region and style.
 
-// Pull a targeted data point out of a pivot table using a field name and a category filter in a spreadsheet.
+// Look up the total price for the East region across all styles.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,19 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-let dataField = pivotTable.AddDataField('Price');
-dataField.SetName('Regional prices');
-pivotTable.AddFields({
-    rows: 'Region',
-    columns: 'Style',
-});
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: 'Region', columns: 'Style' });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
-
-pivotWorksheet.GetRange('A9').SetValue('East Total:');
-
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let range = pivotTable.GetPivotData('Price', ['Region', 'East']);
-let value = range.GetValue();
-pivotWorksheet.GetRange('B9').SetValue(value);
+let found = range !== null;
+
+pivotWorksheet.GetRange('A12').SetValue('East total');
+pivotWorksheet.GetRange('B12').SetValue(found ? range.GetValue() : 'No match');

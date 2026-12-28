@@ -1,8 +1,8 @@
-// Read which subtotal types are enabled for a pivot field in a spreadsheet.
+// Check whether a pivot field shows subtotals in a spreadsheet.
 
-// How do I check what subtotals are active for a pivot table field in a spreadsheet?
+// Each region contains two styles, so the Region field can show a subtotal.
 
-// Retrieve the list of subtotal calculations applied to a pivot field to review its summary configuration.
+// Check whether subtotals are enabled for Region.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,17 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
+let result = pivotField.GetLayoutSubtotals();
 
-pivotWorksheet.GetRange('A14').SetValue('Region layout subtotals');
-pivotWorksheet.GetRange('B14').SetValue(pivotField.GetLayoutSubtotals());
+pivotWorksheet.GetRange('A12').SetValue('Show region subtotals');
+pivotWorksheet.GetRange('B12').SetValue(result);

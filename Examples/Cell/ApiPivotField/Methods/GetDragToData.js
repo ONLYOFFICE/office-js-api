@@ -1,8 +1,8 @@
 // Check whether a pivot field can be moved to the values area in a spreadsheet.
 
-// How do I find out if a pivot field is allowed to be dragged to the data zone in a spreadsheet?
+// Region is a row field in the price report.
 
-// Confirm that a pivot field supports use as a summary value in the pivot table body in a spreadsheet.
+// Check whether Region can also be dragged to the Values area.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,18 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Style'],
-    columns: 'Region',
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
+let result = pivotField.GetDragToData();
 
-pivotWorksheet.GetRange('A13').SetValue('Drag to data');
-pivotWorksheet.GetRange('B13').SetValue(pivotField.GetDragToData());
+pivotWorksheet.GetRange('A12').SetValue('Can drag Region to Values');
+pivotWorksheet.GetRange('B12').SetValue(result);

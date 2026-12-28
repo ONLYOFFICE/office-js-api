@@ -1,8 +1,8 @@
-// Update the source field reference for a pivot table data field in a spreadsheet.
+// Rename the value field in a pivot table without changing its source column.
 
-// How do I change which column a pivot table data field draws its values from in a spreadsheet?
+// The field label can change while the source data stays the same.
 
-// Point a value field at a different source column to recalculate pivot totals in a spreadsheet.
+// Rename the sum of prices to Total price and display the result.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,21 +25,17 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
-let dataField = pivotTable.GetDataFields('Sum of Price');
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
+let dataField = pivotTable.GetDataFields(1);
+let changed = dataField.SetValue('Total price');
 
-pivotWorksheet.GetRange('A12').SetValue('Data field value');
-pivotWorksheet.GetRange('B12').SetValue(dataField.GetValue());
-
-dataField.SetValue('My Sum of Price');
-pivotWorksheet.GetRange('A13').SetValue('New Data field value');
+pivotWorksheet.GetRange('A12').SetValue('Name changed');
+pivotWorksheet.GetRange('B12').SetValue(changed);
+pivotWorksheet.GetRange('A13').SetValue('New name');
 pivotWorksheet.GetRange('B13').SetValue(dataField.GetValue());

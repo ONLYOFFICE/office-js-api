@@ -1,8 +1,8 @@
 // Check whether a pivot field repeats its labels in every row of the table in a spreadsheet.
 
-// How do I find out if a pivot field is set to repeat labels down each row in a spreadsheet?
+// The report lists each product style on a separate row within its region.
 
-// Verify the repeat-labels setting of a pivot field to see if group names are shown in every cell or only once.
+// Check whether the region label repeats for each style.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,18 +25,16 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
-pivotTable.SetRowAxisLayout('Tabular');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
+report.SetRowAxisLayout('Tabular');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
+let result = pivotField.GetRepeatLabels();
 
-pivotWorksheet.GetRange('A12').SetValue('Region repeat labels');
-pivotWorksheet.GetRange('B12').SetValue(pivotField.GetRepeatLabels());
+pivotWorksheet.GetRange('A12').SetValue('Repeat region labels');
+pivotWorksheet.GetRange('B12').SetValue(result);

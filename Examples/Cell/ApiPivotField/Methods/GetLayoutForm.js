@@ -1,8 +1,8 @@
 // Read the layout form style applied to a pivot field in a spreadsheet.
 
-// How do I find out which layout form a pivot field is using in a spreadsheet?
+// The report groups product styles by region.
 
-// Identify whether a pivot field is displayed in tabular, outline, or compact form in a spreadsheet.
+// Find out whether Region uses the outline or tabular layout.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,17 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
+let result = pivotField.GetLayoutForm();
 
 pivotWorksheet.GetRange('A12').SetValue('Region layout form');
-pivotWorksheet.GetRange('B12').SetValue(pivotField.GetLayoutForm());
+pivotWorksheet.GetRange('B12').SetValue(result);

@@ -1,8 +1,8 @@
 // Give a pivot field a custom display caption in a spreadsheet.
 
-// How do I change the label shown for a pivot field header in a spreadsheet?
+// The second row field groups products by style.
 
-// Rename a pivot field's heading so it reads more clearly to viewers in a spreadsheet.
+// Rename Style to Product style and check the new label.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,22 +25,18 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-pivotTable.SetRowAxisLayout("Tabular", false);
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
+report.SetRowAxisLayout('Tabular');
 
 let pivotWorksheet = Api.GetActiveSheet();
-let pivotField = pivotTable.GetPivotFields('Style');
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
+let pivotField = pivotTable.GetRowFields()[1];
+let changed = pivotField.SetCaption('Product style');
 
-pivotWorksheet.GetRange('A12').SetValue('Style field caption');
-pivotWorksheet.GetRange('B12').SetValue(pivotField.GetCaption());
-
-pivotWorksheet.GetRange('A14').SetValue('New Style field caption');
-pivotField.SetCaption('My caption');
-pivotWorksheet.GetRange('B14').SetValue(pivotField.GetCaption());
+pivotWorksheet.GetRange('A12').SetValue('Name changed');
+pivotWorksheet.GetRange('B12').SetValue(changed);
+pivotWorksheet.GetRange('A13').SetValue('New name');
+pivotWorksheet.GetRange('B13').SetValue(pivotField.GetCaption());

@@ -1,8 +1,8 @@
 // Assign a custom name to a pivot table value field in a spreadsheet.
 
-// How do I rename a data field inside a pivot table in a spreadsheet?
+// The report summarizes prices by region and style.
 
-// Update the field identifier so it reflects the meaning of the aggregated data in a spreadsheet.
+// Change the heading for the sum of prices to Total price and check the new label.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,21 +25,17 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
-let dataField = pivotTable.GetDataFields('Sum of Price');
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
+let dataField = pivotTable.GetDataFields(1);
+let changed = dataField.SetName('Total price');
 
-pivotWorksheet.GetRange('A12').SetValue('Data field name');
-pivotWorksheet.GetRange('B12').SetValue(dataField.GetName());
-
-dataField.SetName('My Sum of Price');
-pivotWorksheet.GetRange('A13').SetValue('New Data field name');
+pivotWorksheet.GetRange('A12').SetValue('Name changed');
+pivotWorksheet.GetRange('B12').SetValue(changed);
+pivotWorksheet.GetRange('A13').SetValue('New name');
 pivotWorksheet.GetRange('B13').SetValue(dataField.GetName());

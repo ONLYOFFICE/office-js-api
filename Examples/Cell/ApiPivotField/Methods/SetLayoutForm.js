@@ -1,8 +1,8 @@
-// Change the display format of a pivot field to tabular, outline, or compact in a spreadsheet.
+// Switch a pivot field between tabular and outline form in a spreadsheet.
 
-// How do I choose the layout style for a pivot field in a spreadsheet?
+// The report groups product styles by region.
 
-// Apply a tabular presentation to a pivot field for a cleaner row-by-row view in a spreadsheet.
+// Display Region and Style in separate columns and check the layout.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,19 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    rows: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
-
-pivotField.SetLayoutForm("Tabular");
+pivotField.SetLayoutForm('Tabular');
 
 pivotWorksheet.GetRange('A12').SetValue('Region layout form');
 pivotWorksheet.GetRange('B12').SetValue(pivotField.GetLayoutForm());

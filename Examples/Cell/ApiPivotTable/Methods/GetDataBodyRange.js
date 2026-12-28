@@ -1,8 +1,8 @@
-// Select the data body area of a pivot table in a spreadsheet.
+// Find the address of the data body range in a pivot table.
 
-// How do I highlight only the value cells inside a pivot table, excluding headers in a spreadsheet?
+// The pivot table summarizes prices by region and style.
 
-// Identify the inner data range of a pivot table and bring it into focus by selecting it in a spreadsheet.
+// Display the address of the range containing the summarized values.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,14 +25,15 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: 'Region', columns: 'Style' });
+report.AddDataField('Price');
 
-pivotTable.AddFields({
-    rows: 'Region',
-    columns: 'Style',
-});
+let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
+let range = pivotTable.GetDataBodyRange();
+let hasData = range !== null;
 
-pivotTable.AddDataField('Price');
-
-pivotTable.GetDataBodyRange().Select();
+pivotWorksheet.GetRange('A12').SetValue('Data body range');
+pivotWorksheet.GetRange('B12').SetValue(hasData ? range.GetAddress() : 'No data');

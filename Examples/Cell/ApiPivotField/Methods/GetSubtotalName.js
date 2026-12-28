@@ -1,8 +1,8 @@
 // Read the custom subtotal label assigned to a pivot field in a spreadsheet.
 
-// How do I check what label a pivot field's subtotal row is using in a spreadsheet?
+// The report uses a custom label for regional subtotals.
 
-// Confirm the subtotal name after applying a custom label to a pivot field in a spreadsheet.
+// Display the subtotal label used by the Region field.
 
 let worksheet = Api.GetActiveSheet();
 
@@ -25,19 +25,16 @@ worksheet.GetRange('D3').SetValue(35.2);
 worksheet.GetRange('D4').SetValue(12.3);
 worksheet.GetRange('D5').SetValue(24.8);
 
-let dataRef = Api.GetRange("'Sheet1'!$B$1:$D$5");
-let pivotTable = Api.InsertPivotNewWorksheet(dataRef);
-
-pivotTable.AddFields({
-    columns: ['Region', 'Style'],
-});
-
-pivotTable.AddDataField('Price');
+let dataRef = worksheet.GetRange('B1:D5');
+let report = Api.InsertPivotNewWorksheet(dataRef);
+report.AddFields({ rows: ['Region', 'Style'] });
+report.AddDataField('Price');
+report.GetPivotFields('Region').SetSubtotalName('Regional total');
 
 let pivotWorksheet = Api.GetActiveSheet();
+let pivotTable = pivotWorksheet.GetAllPivotTables()[0];
 let pivotField = pivotTable.GetPivotFields('Region');
+let result = pivotField.GetSubtotalName();
 
-pivotField.SetSubtotalName('My name');
-
-pivotWorksheet.GetRange('A14').SetValue('Region subtotal name');
-pivotWorksheet.GetRange('B14').SetValue(pivotField.GetSubtotalName());
+pivotWorksheet.GetRange('A12').SetValue('Region subtotal label');
+pivotWorksheet.GetRange('B12').SetValue(result);
